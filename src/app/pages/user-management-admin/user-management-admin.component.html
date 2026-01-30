@@ -1,0 +1,179 @@
+<div class="user-management">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="card text-white mb-3">
+                <div class="card-header top-card-header d-flex justify-content-between align-items-center">
+                    <span>Hostel Admin Count</span>
+                    <span>{{ users.length }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="status-wrapper">
+                        <div class="status-item">
+                            <div class="status-label active">
+                                <span class="dot"></span>
+                                Active - {{ getActiveCount() }}
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill active-fill"
+                                    [style.width.%]="users.length > 0 ? (getActiveCount() / users.length) * 100 : 0"></span>
+                            </div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-label inactive">
+                                <span class="dot"></span>
+                                In-Active - {{ getInactiveCount() }}
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill inactive-fill"
+                                    [style.width.%]="users.length > 0 ? (getInactiveCount() / users.length) * 100 : 0"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card text-white mb-3">
+                <div class="card-header  top-card-header d-flex justify-content-between align-items-center">
+                    <span>Hostel Staff Count</span>
+                    <span class="count">05</span>
+                </div>
+                <div class="card-body">
+                    <div class="status-wrapper">
+                        <div class="status-item">
+                            <div class="status-label active">
+                                <span class="dot"></span>
+                                Active - 10
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill active-fill" style="width: 100%"></span>
+                            </div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-label inactive">
+                                <span class="dot"></span>
+                                In-Active - 00
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill inactive-fill" style="width: 0%"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card text-white mb-3">
+                <div class="card-header  top-card-header d-flex justify-content-between align-items-center">
+                    <span>Hostel Students Count</span>
+                    <span class="count">05</span>
+                </div>
+                <div class="card-body">
+                    <div class="status-wrapper">
+                        <div class="status-item">
+                            <div class="status-label active">
+                                <span class="dot"></span>
+                                Active - 150
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill active-fill" style="width: 80%"></span>
+                            </div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-label inactive">
+                                <span class="dot"></span>
+                                In-Active - 50
+                            </div>
+                            <div class="progress-bar">
+                                <span class="progress-fill inactive-fill" style="width: 40%"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card text-white mb-3">
+                <div class="card-header second-top-card-header d-flex justify-content-between align-items-center">
+                    <div class="add-user-section">
+                       
+                            <button class="status-active-btn" (click)="toggleFilterTabDropdown()">
+                                Hostel Admins <i class="fa fa-angle-down" aria-hidden="true"></i>
+                            </button>
+                            <div class="add-user-dropdown" *ngIf="showFilterDropdown">
+                                <button class="filter-dropdown-item">Hostel Admin</button>
+                                <button class="filter-dropdown-item">Hostel Staff</button>
+                                <button class="filter-dropdown-item">Hostel Student</button>
+                            </div>
+                  
+                    </div>
+                    <span>
+                        <button type="button" class="btn btn-primary me-2" [class.active]="selectedFilter === 'All'"
+                            (click)="onFilterChange('All')">All</button>
+                        <button type="button" class="btn btn-primary me-2" [class.active]="selectedFilter === 'Active'"
+                            (click)="onFilterChange('Active')">Active</button>
+                        <button type="button" class="btn btn-primary me-2"
+                            [class.active]="selectedFilter === 'In-Active'"
+                            (click)="onFilterChange('In-Active')">In-Active</button>
+
+                        <div class="search-input-wrapper">
+                            <i class="fa fa-search filter-dropdown-search-user-icon" aria-hidden="true"></i>
+
+                            <input type="text" placeholder="Search User" class="search-user" [(ngModel)]="searchTerm"
+                                (ngModelChange)="applyFilters()" />
+                        </div>
+
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-3 col-sm-responsive" *ngFor="let user of filteredUsers">
+                            <div class="card text-white mb-3">
+                                <div
+                                    class="card-header second-top-card-header d-flex justify-content-between align-items-center">
+                                    <span class="sub-title">ADMIN 01</span>
+                                    <span>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch"
+                                                [id]="'flexSwitch' + user.id" [checked]="user.status === 'ACTIVE'"
+                                                (change)="toggleUserStatus(user)">
+                                        </div>
+                                    </span>
+                                </div>
+                                <div class="card-body user-card-body">
+                                    <div class="user-avatar">
+                                        <span class="avatar-initials">
+                                            <img src="assets/UseLogo.png" alt="User">
+                                        </span>
+                                    </div>
+
+                                    <div class="user-info">
+                                        <h3 class="user-name">{{user.name}}</h3>
+                                        <p class="user-phone">{{user.phone}}</p>
+                                    </div>
+
+                                    <div class="user-details">
+                                        <div class="detail-item">
+                                            <span class="detail-text">{{user.email}}</span>
+                                            <p class="user-phone">{{user.company.name}}</p>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-primary view-profile-btn me-2" (click)="viewProfile(user)">
+                                        View Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

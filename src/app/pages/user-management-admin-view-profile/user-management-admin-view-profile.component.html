@@ -1,0 +1,110 @@
+<div class="user-management-admin" *ngIf="!isLoading && user">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card text-white mb-3">
+                <div class="card-header second-top-card-header d-flex justify-content-between align-items-center">
+
+                    <div class="header-left d-flex align-items-center" (click)="goBack()">
+                        <i class="fa fa-chevron-left left-icon" aria-hidden="true"></i>
+                        <span class="back-text back-btn">Back</span>
+                    </div>
+
+                    <div class="header-right d-flex align-items-center">
+                        <button type="button" class="btn btn-primary me-2 btn-resposnive">
+                            <i class="fa fa-pencil"></i> Edit
+                        </button>
+
+                        <button type="button" class="btn btn-primary me-2 btn-resposnive">
+                            <i class="fa fa-trash-o"></i> Inactive
+                        </button>
+
+                        <div class="add-user-section position-relative">
+                            <button class="export-btn" (click)="toggleFilterTabDropdown()">
+                                Export <i class="fa fa-angle-down"></i>
+                            </button>
+
+                            <div class="add-user-dropdown" *ngIf="showFilterDropdown">
+                                <button class="filter-dropdown-item">Report</button>
+                                <button class="filter-dropdown-item">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="back-text">Admin Details</h5>
+                    <div class="container my-4">
+                        <div class="card profile-card shadow-sm">
+                            <div class="card-header bg-white border-0">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="assets/Mask_group.png" class="profile-img" alt="User" />
+
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">{{user.name}}</h6>
+                                            <small class="text-muted">{{user.id}}</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-2 mt-2 mt-sm-0">
+                                        <small class="text-muted">
+                                            {{ user.status === 'ACTIVE' ? 'on' : 'off' }}
+                                        </small>
+
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox"
+                                                [checked]="user.status === 'ACTIVE'" (change)="toggleStatus()" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex">
+                                        <span class="back-text label"><i class="fa fa-phone" aria-hidden="true"></i>
+                                            Phone No :</span>
+                                        <span class="back-text value">{{ user.phone }}</span>
+
+                                    </li>
+
+                                    <li class="list-group-item d-flex">
+                                        <span class="back-text label"><i class="fa fa-envelope-o"
+                                                aria-hidden="true"></i>
+                                            Email ID :</span>
+                                        <span class="back-text value">{{ user.email }}</span>
+                                    </li>
+
+                                    <li class="list-group-item d-flex">
+                                        <span class="back-text label"><i class="fa fa-home" aria-hidden="true"></i>
+                                            Number of Hostel Assigned :</span>
+                                        <span class="back-text value">{{ user.id }}</span>
+                                    </li>
+
+                                    <li class="list-group-item d-flex">
+                                        <span class="back-text label"><i class="fa fa-building" aria-hidden="true"></i>
+
+                                            Name of Hostel Assigned :</span>
+                                        <span class="back-text value">{{ user.company.name }}</span>
+                                    </li>
+
+                                    <li class="list-group-item d-flex">
+                                        <span class="back-text label"><i class="fa fa-map-marker"
+                                                aria-hidden="true"></i>
+                                            Permanent Address :</span>
+                                        <span class="back-text value">{{ user.address.city }}</span>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading user details...</p>
+</div>

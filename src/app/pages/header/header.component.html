@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <div class="header-left">
+            <div class="hostel-info">
+                <h2 class="hostel-name">{{ hostelName }}</h2>
+                <p class="hostel-location">{{ hostelLocation }}</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-container">
+                <i class="fa fa-search search-icon" aria-hidden="true"></i>
+                <input type="text" placeholder="Search Hostel" class="search-input">
+            </div>
+
+            <div class="notification-icon">
+                <i class="fa fa-bell-o" aria-hidden="true"></i>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="assets/UseLogo.png" alt="User">
+                </div>
+                <div class="user-info">
+                    <div class="user-name">{{userName}}</div>
+                    <div class="user-role">{{userRole}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="user-management">
+    <div class="page-header">
+        <div class="page-title-section">
+            <h1 class="page-title">User Management</h1>
+            <p class="page-subtitle">Hi, Welcome to User Management</p>
+        </div>
+        <div class="add-user-section">
+            <div class="add-user-section">
+                <button class="add-user-btn" (click)="toggleAddUserDropdown()" >
+                    Add Users <i class="fa fa-angle-down" aria-hidden="true"></i>
+
+                </button>
+                <div class="add-user-dropdown" *ngIf="showAddUserDropdown">
+                    <button class="dropdown-item">Add Stuff</button>
+                    <button class="dropdown-item">Add Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    

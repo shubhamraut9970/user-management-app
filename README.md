@@ -1,27 +1,43 @@
-# UserManagementPage
+# User Management App
+A simple Angular app to manage users - view, search, filter, and update user status.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+## What You Need
+- Node.js (version 16 or higher)
+- npm (comes with Node.js)
 
-## Development server
+## Setup
+1. **Install dependencies**
+    -  npm install
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+2. **Start the app**
+    - ng serve
 
-## Code scaffolding
+3. **Open in browser**
+    - Go to `http://localhost:4200`
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Run Tests
+    - ng test
 
-## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## What This App Does
+-  Shows a list of users
+- Search users by name
+- Filter users (Active/Inactive)
+- View user details
+- Change user status
+- Saves status in browser
 
-## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tech Used
+- Angular 16
+- TypeScript
+- RxJS
+- SCSS
 
-## Running end-to-end tests
+## API
+    - Uses data from: `https://jsonplaceholder.typicode.com/users`
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Screenshots
+![User List](screenshots/User List_Desktop_View.png)
+![User List](screenshots/User List_Mobile_View_1.png)
+![User List](screenshots/User List_Mobile_View_2.png)

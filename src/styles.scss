@@ -1,1 +1,157 @@
 /* You can add global styles to this file, and also import other style files */
+.offcanvas.show {
+  visibility: visible !important;
+  transform: translateX(0) !important;
+}
+
+.card {
+  box-shadow: 2px 4px 8px 0px #0000001A !important;
+  border: none !important;
+}
+
+.top-card-header {
+  background: #674D9F !important;
+}
+
+.card-body {
+  background: #FFFFFF !important;
+}
+
+
+.btn-primary {
+  background: #fff !important;
+  color: #674D9F !important;
+  border-top: 1px solid #674D9F !important;
+  border-right: 1px solid #674D9F !important;
+  border-left: 1px solid #674D9F !important;
+  box-shadow: 2px 4px 8px 0px rgba(0, 0, 0, 0.1019607843) !important;
+  border-bottom: 0px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.add-user-section {
+  position: relative;
+}
+
+.status-active-btn {
+  // background: #674D9F;
+  color: #0E0031;
+  // border: 2px solid #0E0031
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  height: 36px;
+  width: 160px;
+  padding: 8px 24px;
+}
+
+.add-user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 5px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 10;
+  min-width: 130px;
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 8px 20px;
+    background: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    color: #674D9F;
+    font-weight: 600;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #f8f9fa;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #e0e0e0;
+    }
+  }
+}
+
+.filter-dropdown-item {
+  color: #0E0031 !important;
+  display: block;
+  width: 100%;
+  padding: 8px 20px;
+  background: white;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  // color: #674D9F;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.filter-dropdown-search-user-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #999;
+  pointer-events: none;
+}
+
+.search-user {
+  padding: 8px 15px 8px 35px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 160px;
+  outline: none;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  padding: 10px 10px;
+  color: darkgray;
+}
+
+
+// .form-check-input:checked
+// {
+// background-color:  #D9D9D9 !important;
+
+//     border-color:  #D9D9D9 !important;
+// }
+ 
+
+.form-switch .form-check-input {
+  background-color: #d9d9d9 !important;
+  border-color: #d9d9d9 !important;
+  background-image: none;
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: #4EDA57 !important;
+  border-color: #4EDA57 !important;
+}

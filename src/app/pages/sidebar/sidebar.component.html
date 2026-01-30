@@ -1,0 +1,22 @@
+
+<div class="sidebar" [class.collapsed]="isCollapsed">
+    <div class="logo-container">
+        <div class="logo">
+            <img src="../../../assets/yoco_Stay.png" class="logo-box">
+        </div>
+
+        <img src="assets/icons/right_panel_open.png" class="toggle-icon" [class.collapsed]="isCollapsed"
+            (click)="toggleSidebar()" />
+    </div>
+    <nav class="menu">
+        <a *ngFor="let item of menuItems" class="menu-item" [routerLink]="item.enabled !== false ? item.route : null"
+            routerLinkActive="active" [class.disabled]="item.enabled === false"
+            (click)="item.enabled === false && $event.preventDefault()">
+            <img class="menu-icon" [src]="item.icon" [alt]="item.label" />
+            <span class="menu-label" *ngIf="!isCollapsed">
+                {{ item.label }}
+            </span>
+        </a>
+
+    </nav>
+</div>
